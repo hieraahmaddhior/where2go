@@ -6,7 +6,7 @@
 // and every table's free/taken state, which lib/simulator.ts keeps flipping.
 // None of the invented fields came from the cafes. The interface says so on every page;
 // keep it saying so until a cafe supplies its own data.
-import { randomInt } from "node:crypto";
+import { findSpot, tableRect } from "./layout.ts";
 
 const MINUTE = 60 * 1000;
 const hm = (hours: number, minutes = 0) => hours * 60 + minutes;
@@ -52,13 +52,14 @@ const DEMO_CAFES: DemoCafe[] = [
     bias: 0.5,
   },
   {
-    name: "Svarga Flora Coffee & Plants",
-    area: "Gejayan",
-    lat: -7.7612473,
-    lng: 110.3940399,
-    address: "Jl. Affandi No.26A, Condongcatur, Depok, Sleman",
-    opensMin: hm(8), // listed
-    closesMin: hm(1), // listed
+    // Read from Google Maps on 2026-10-25.
+    name: "Pikali Pizza Coffee and Kitchen",
+    area: "Sinduharjo",
+    lat: -7.733832,
+    lng: 110.3880956,
+    address: "Jl. Damai, Banteng, Sinduharjo, Mlati, Sleman",
+    opensMin: hm(11), // listed
+    closesMin: hm(22), // listed
     priceFrom: 22000,
     facilities: ["Wi-Fi", "Area terbuka", "Area merokok", "Parkir motor", "Toilet"],
     rules: ["Laptop boleh", "Tidak ada batas waktu di hari kerja"],
@@ -227,13 +228,24 @@ const DEMO_CAFES: DemoCafe[] = [
 // No look-alike characters, so a code read off a screen can be typed back.
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
-function randomCode(): string {
-  return Array.from({ length: 8 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join("");
+// Web Crypto, so the Worker (new cafes) and the seed script share it. 256 % 32 === 0: no bias.
+export function randomCode(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(8)), (byte) => CODE_ALPHABET[byte % 32]).join("");
 }
 
 export function demoCafes(now: number) {
   return DEMO_CAFES.map((c) => {
-    const tables = c.zones.flatMap((zone) => zone.tables.map((size) => ({ zone: zone.name, size })));
+    // Each demo zone becomes a floor holding one area of the same name, tables laid out in rows.
+    let index = 0;
+    const total = c.zones.reduce((sum, zone) => sum + zone.tables.length, 0);
+    const floors = c.zones.map((zone) => {
+      const placed: { x: number; y: number; size: number; free: boolean }[] = [];
+      for (const size of zone.tables) {
+        const spot = findSpot(tableRect({ x: 0, y: 0, size, rot: 0 }).w, 3, placed.map((t) => tableRect({ ...t, rot: 0 })))!;
+        placed.push({ x: spot.x, y: spot.y, size, free: index++ < total - c.taken });
+      }
+      return { name: zone.name, setting: zone.name === "Teras" ? "outdoor" : "indoor", tables: placed };
+    });
     return {
       name: c.name,
       area: c.area,
@@ -252,7 +264,7 @@ export function demoCafes(now: number) {
       heartbeat: !c.unconfirmed,
       bias: c.bias,
       note: c.unconfirmed ? "tersembunyi sampai dikonfirmasi staf" : "",
-      tables: tables.map((t, index) => ({ ...t, free: index < tables.length - c.taken })),
+      floors,
     };
   });
 }

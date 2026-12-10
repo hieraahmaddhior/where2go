@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FloorPlan } from "@/components/FloorPlan";
 import { TableIcon } from "@/components/TableIcon";
 import type { CafeDetail as Detail } from "@/lib/cafes";
 import {
@@ -95,6 +96,12 @@ export function CafeDetail({ initialCafe, initialNow }: { initialCafe: Detail; i
   const unconfirmed = open && isStale(cafe, now);
   const live = open && !unconfirmed;
   const zones = groupTables(cafe.tables, "zone");
+  // The first cafe-level photo is the storefront; everything else shows inside.
+  const front = cafe.photos.find((p) => p.areaId === null);
+  const inside = cafe.photos.filter((p) => p !== front);
+  const areaNames = new Map(
+    cafe.floors.flatMap((f) => f.areas.map((a) => [a.id, f.name === a.name ? a.name : `${f.name} · ${a.name}`] as const)),
+  );
   const place = origin ? formatDistance(distanceMeters(origin, cafe)) : cafe.area;
 
   return (
@@ -114,10 +121,12 @@ export function CafeDetail({ initialCafe, initialNow }: { initialCafe: Detail; i
         </a>
       </div>
 
-      <p className="demo-note">
-        Demo: status meja di halaman ini disimulasikan, dan fasilitas, aturan, serta harga adalah contoh, bukan data
-        dari kafe ini.
-      </p>
+      {cafe.demo && (
+        <p className="demo-note">
+          Demo: status meja di halaman ini disimulasikan, dan fasilitas, aturan, serta harga adalah contoh, bukan data
+          dari kafe ini.
+        </p>
+      )}
 
       <section className="detail-section" aria-labelledby="tables-title">
         <h2 id="tables-title">Meja kosong sekarang</h2>
@@ -164,9 +173,6 @@ export function CafeDetail({ initialCafe, initialNow }: { initialCafe: Detail; i
                       </svg>
                     </summary>
                     <div className="zone-body">
-                      <div className="placeholder placeholder-plan">
-                        <p>Denah meja {zone.key} belum tersedia.</p>
-                      </div>
                       <SizeList tables={cafe.tables.filter((table) => table.zone === zone.key)} />
                     </div>
                   </details>
@@ -182,6 +188,36 @@ export function CafeDetail({ initialCafe, initialNow }: { initialCafe: Detail; i
           </p>
         )}
       </section>
+
+      {cafe.floors.some((f) => f.areas.length > 0) && (
+        <section className="detail-section" aria-labelledby="plan-title">
+          <h2 id="plan-title">Denah</h2>
+          {cafe.floors.map((floor) => (
+            <div className="plan-floor-block" key={floor.id}>
+              {cafe.floors.length > 1 && <h3>{floor.name}</h3>}
+              <FloorPlan floor={floor} live={live} />
+            </div>
+          ))}
+          {live && <p className="detail-note">Meja bergaris putus-putus kosong, meja terisi berwarna gelap.</p>}
+        </section>
+      )}
+
+      {cafe.menu.length > 0 && (
+        <section className="detail-section" aria-labelledby="menu-title">
+          <h2 id="menu-title">Menu rekomendasi</h2>
+          <dl className="fact-list">
+            {cafe.menu.map((item) => (
+              <div key={item.name}>
+                <dt>
+                  {item.name}
+                  {item.note && <span className="detail-note"> · {item.note}</span>}
+                </dt>
+                <dd>{item.price != null && formatPrice(item.price)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       <section className="detail-section" aria-labelledby="facilities-title">
         <h2 id="facilities-title">Fasilitas</h2>
@@ -203,9 +239,13 @@ export function CafeDetail({ initialCafe, initialNow }: { initialCafe: Detail; i
 
       <section className="detail-section" aria-labelledby="find-title">
         <h2 id="find-title">Cara menemukan</h2>
-        <div className="placeholder photo-front">
-          <p>Foto tampak depan belum tersedia.</p>
-        </div>
+        {front ? (
+          <img className="photo-front" src={`/api/photos/${front.key}`} alt={`Foto ${cafe.name}`} width={front.width} height={front.height} />
+        ) : (
+          <div className="placeholder photo-front">
+            <p>Foto tampak depan belum tersedia.</p>
+          </div>
+        )}
         <p>{cafe.address}</p>
         {cafe.landmark && <p className="detail-note">{cafe.landmark}.</p>}
       </section>
@@ -213,11 +253,18 @@ export function CafeDetail({ initialCafe, initialNow }: { initialCafe: Detail; i
       <section className="detail-section" aria-labelledby="inside-title">
         <h2 id="inside-title">Suasana di dalam</h2>
         <div className="photo-grid">
-          {zones.map((group) => (
-            <div className="placeholder" key={group.key}>
-              <p>Foto {group.key} belum tersedia.</p>
-            </div>
-          ))}
+          {inside.length > 0
+            ? inside.map((photo) => (
+                <figure key={photo.id}>
+                  <img src={`/api/photos/${photo.key}`} alt={`Foto ${areaNames.get(photo.areaId!) ?? cafe.name}`} width={photo.width} height={photo.height} loading="lazy" />
+                  {photo.areaId != null && <figcaption>{areaNames.get(photo.areaId)}</figcaption>}
+                </figure>
+              ))
+            : zones.map((group) => (
+                <div className="placeholder" key={group.key}>
+                  <p>Foto {group.key} belum tersedia.</p>
+                </div>
+              ))}
         </div>
       </section>
 
@@ -232,7 +279,9 @@ export function CafeDetail({ initialCafe, initialNow }: { initialCafe: Detail; i
           </div>
           <div>
             <dt>Harga minuman</dt>
-            <dd>Mulai {formatPrice(cafe.priceFrom)}</dd>
+            <dd>
+              {cafe.priceTo > 0 ? `${formatPrice(cafe.priceFrom)}–${formatPrice(cafe.priceTo)}` : `Mulai ${formatPrice(cafe.priceFrom)}`}
+            </dd>
           </div>
         </dl>
       </section>

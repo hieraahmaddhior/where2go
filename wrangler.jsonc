@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "where2go",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "where2go" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "where2go",
+      "database_id": "10ed6bdc-e652-4ff9-b454-a6613c2d2fdd",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "where2go-photos" }],
+  // Merchant code guessing: 5 attempts per minute per IP, shared across all Worker instances.
+  "ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  "vars": {
+    // Cloudflare Access team domain (e.g. "yourteam.cloudflareaccess.com") and the Access app's
+    // audience tag. Admin routes refuse every request until both are set.
+    "ACCESS_TEAM_DOMAIN": "hieraar.cloudflareaccess.com",
+    "ACCESS_AUD": "586fe6b23f85c48e767eadcfa303d31485c5e7f6009076a646d30fbbc820f181"
+  }
+}

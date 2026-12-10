@@ -1,15 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const calSans = localFont({
-  src: "./fonts/CalSansVF.woff2",
-  variable: "--font-cal-sans",
-  weight: "400 700",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "where2go",
@@ -24,7 +17,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${inter.variable} ${calSans.variable}`}>
+    <html lang="id" className={`${inter.variable}`}>
       <body>
         {children}
         <footer className="footer">

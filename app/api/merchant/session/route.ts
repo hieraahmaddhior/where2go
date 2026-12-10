@@ -3,12 +3,12 @@ import { getCafeByCode, normalizeCode } from "@/lib/cafes";
 import { SESSION_COOKIE, sessionCookieOptions, tooManyAttempts } from "@/lib/session";
 
 export async function POST(request: Request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "local";
-  if (tooManyAttempts(ip)) {
+  const ip = request.headers.get("cf-connecting-ip") || "local";
+  if (await tooManyAttempts(ip)) {
     return NextResponse.json({ error: "rate_limited" }, { status: 429 });
   }
 
-  const body = await request.json().catch(() => null);
+  const body = (await request.json().catch(() => null)) as { code?: unknown } | null;
   const code = normalizeCode(body?.code);
   const cafe = await getCafeByCode(code);
   if (!cafe) return NextResponse.json({ error: "unknown_code" }, { status: 401 });
