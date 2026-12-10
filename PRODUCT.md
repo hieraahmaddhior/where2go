@@ -8,11 +8,12 @@ web
 
 ## Stack
 
-Next.js (App Router, TypeScript) with a local SQLite file for data, reached through `@libsql/client`. Chosen by the user because it runs with zero external accounts or keys. Live occupancy reaches clients by polling. Deployment (Turso + Vercel, same client) is planned for showing the demo on the audience's own phones, and is deliberately not built yet.
+Next.js (App Router, TypeScript) on Cloudflare Workers (OpenNext), with D1 for data and R2 for photos, chosen by the owner for deployment. Local development runs the same bindings through wrangler with no account. Live occupancy reaches clients by polling.
 
 ## Users
 
 - **Cafe-goers** — someone deciding where to go right now, usually on a phone, alone or with a group, who wants a nearby cafe with a table that fits them. Job: find the nearby cafe with the most room without walking there to check.
+- **The owner** — the person collecting a log of cafes they visit, editing from a phone at the cafe. Job: record a cafe's name, address, price range, recommended menu, photos, and a floor plan (floors, indoor/outdoor and smoking areas, parking, tables with chairs). The log will replace the invented demo cafes.
 - **Merchants (cafe staff)** — someone behind the counter, mid-service, with seconds to spare. Job: keep their cafe's tables marked free or taken.
 
 The first audience for this build is a demo or pitch: people watching the board react while a presenter taps the merchant screen.
@@ -49,6 +50,7 @@ Confirmed:
 - **Search** by cafe name or area; **no map**.
 - **Cafe detail page** (`/kafe/<id>`), opened by tapping a row. In order: name, open status ("Buka sampai 02.00", "Tutup 45 mnt lagi", "Tutup · buka 07.00"), distance or area, directions; free tables now, broken down by table size and by zone (floor, terrace), with when staff last confirmed; facilities; house rules (time limits, minimum order, laptops); how to find it (address and a landmark); opening hours and the price drinks start from. The breakdown switches between "by table size" and "by zone"; by zone is an accordion that shows each zone's free-table total when closed and its floor plan and sizes when open. Photos (storefront, each zone) and each zone's floor plan have reserved, labeled placeholders and no content yet.
 - **Zones.** Every table belongs to a zone of its cafe ("Lantai 1", "Teras").
+- **Cafe log (owner only, `/admin`, behind Cloudflare Access).** Add and edit cafes (name, area, address, landmark, coordinates pasted from Google Maps, hours, price from–to in Rp, recommended menu items with optional price and note, facilities, rules). A new cafe gets a merchant code and no heartbeat, so it stays off the live board until its staff confirm. Floor plans are drawn on a snap grid: floors, areas (seating or parking; indoor or outdoor; smoking or not), and tables of 2/4/6/8 with chairs, moved by dragging and rotated in 90° steps. Photos attach to the cafe or to an area. The cafe page shows the plan (free/taken only while the count is live), the menu, the price range, and real photos in place of the placeholders. The demo note shows only on demo cafes.
 
 Demo behavior (labeled as demo in the interface):
 

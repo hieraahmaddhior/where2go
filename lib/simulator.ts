@@ -10,7 +10,7 @@ const HANDS_OFF_MS = 10 * 60 * 1000;
 // tick is due. Cafes without a heartbeat, closed cafes, and cafes a person touched in the
 // last ten minutes are left alone.
 export async function simulate(now = Date.now()): Promise<void> {
-  const client = await db();
+  const client = db();
   const clock = await client.execute("SELECT value FROM meta WHERE key = 'last_sim_at'");
   const last = Number(clock.rows[0]?.value ?? 0);
   if (now - last < TICK_MS) return;
@@ -34,7 +34,7 @@ export async function simulate(now = Date.now()): Promise<void> {
   const ticks = last === 0 ? 1 : Math.min(MAX_CATCH_UP, Math.floor((now - last) / TICK_MS));
   for (let i = 0; i < ticks; i++) {
     const cafe = eligible[Math.floor(Math.random() * eligible.length)];
-    const tables = await client.execute({ sql: "SELECT id, free FROM cafe_tables WHERE cafe_id = ?", args: [cafe.id] });
+    const tables = await client.execute({ sql: "SELECT id, free FROM cafe_tables WHERE cafe_id = ?", args: [Number(cafe.id)] });
     const states = tables.rows.map((t) => ({ id: Number(t.id), free: Number(t.free) === 1 }));
     // sim_bias is the share of tables this cafe tends to keep free; the further it drifts
     // from that, the harder it is pulled back, so no cafe sticks at empty or full.
@@ -44,9 +44,8 @@ export async function simulate(now = Date.now()): Promise<void> {
     await client.batch(
       [
         { sql: "UPDATE cafe_tables SET free = ? WHERE id = ?", args: [Number(flip.free), flip.id] },
-        { sql: "UPDATE cafes SET confirmed_at = ? WHERE id = ?", args: [now, cafe.id] },
+        { sql: "UPDATE cafes SET confirmed_at = ? WHERE id = ?", args: [now, Number(cafe.id)] },
       ],
-      "write",
     );
   }
 }

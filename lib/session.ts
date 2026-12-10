@@ -1,3 +1,4 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { cookies } from "next/headers";
 import { getCafeByCode, normalizeCode, type MerchantCafe } from "./cafes.ts";
 
@@ -19,17 +20,8 @@ export async function sessionCafe(): Promise<MerchantCafe | null> {
   return getCafeByCode(await sessionCode());
 }
 
-// In-memory and per-process: enough to slow code guessing in the MVP, not a production limiter.
-const WINDOW_MS = 5 * 60 * 1000;
-const MAX_ATTEMPTS = 8;
-const attempts = new Map<string, { count: number; resetAt: number }>();
-
-export function tooManyAttempts(key: string, now = Date.now()): boolean {
-  const entry = attempts.get(key);
-  if (!entry || entry.resetAt <= now) {
-    attempts.set(key, { count: 1, resetAt: now + WINDOW_MS });
-    return false;
-  }
-  entry.count += 1;
-  return entry.count > MAX_ATTEMPTS;
+// Workers rate-limit binding (wrangler.jsonc LOGIN_LIMIT), shared by every instance.
+export async function tooManyAttempts(key: string): Promise<boolean> {
+  const { success } = await getCloudflareContext().env.LOGIN_LIMIT.limit({ key });
+  return !success;
 }

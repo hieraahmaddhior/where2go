@@ -1,50 +1,48 @@
 ---
 version: alpha
 name: where2go
-description: A phone-first live board of cafe seat counts. White canvas, near-black ink and actions, hairline-separated rows, Cal Sans table numerals over Inter UI, and a single dark footer. The working palette is monochrome; red appears only for errors.
+description: A phone-first live board of cafe seat counts. White canvas, near-black ink and actions, hairline-separated rows, Inter throughout with bold table numerals, soft 8/14px radii, and a light footer. Neutrals follow the Airbnb design analysis on getdesign.md (warm #222 ink, soft grays); the primary stays near-black instead of Airbnb's coral. Red appears only for errors.
 
 colors:
   primary: "#111111"
   primary-active: "#242424"
-  primary-disabled: "#e5e7eb"
-  ink: "#111111"
-  body: "#374151"
-  muted: "#6b7280"
-  hairline: "#e5e7eb"
+  primary-disabled: "#ebebeb"
+  ink: "#222222"
+  body: "#3f3f3f"
+  muted: "#6a6a6a"
+  hairline: "#dddddd"
   canvas: "#ffffff"
-  surface-soft: "#f8f9fa"
-  surface-card: "#f5f5f5"
-  surface-dark: "#101010"
+  surface-soft: "#f7f7f7"
+  surface-card: "#f2f2f2"
   on-primary: "#ffffff"
-  on-dark: "#ffffff"
-  on-dark-soft: "#a1a1aa"
-  error: "#ef4444"
-  error-text: "#b91c1c"
-  scrim: "rgba(17, 17, 17, 0.5)"
+  on-primary-soft: "#b0b0b0"
+  error: "#c13515"
+  error-text: "#c13515"
+  scrim: "rgba(0, 0, 0, 0.5)"
 
 typography:
   display-xl:
-    fontFamily: "Cal Sans, Inter, sans-serif"
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
     fontSize: 4rem
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: -2px
     fontFeature: "tnum"
   display-md:
-    fontFamily: "Cal Sans, Inter, sans-serif"
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
     fontSize: 2.25rem
     fontWeight: 600
     lineHeight: 1
     letterSpacing: -1px
     fontFeature: "tnum"
   display-sm:
-    fontFamily: "Cal Sans, Inter, sans-serif"
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
     fontSize: 1.75rem
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: -0.5px
   wordmark:
-    fontFamily: "Cal Sans, Inter, sans-serif"
+    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif"
     fontSize: 1.375rem
     fontWeight: 600
     lineHeight: 1
@@ -100,7 +98,8 @@ typography:
 
 rounded:
   md: 8px
-  lg: 12px
+  lg: 14px
+  xl: 20px
   pill: 9999px
 
 spacing:
@@ -245,8 +244,8 @@ components:
     textColor: "{colors.error-text}"
     typography: "{typography.body-sm}"
   footer:
-    backgroundColor: "{colors.surface-dark}"
-    textColor: "{colors.on-dark-soft}"
+    backgroundColor: "{colors.surface-soft}"
+    textColor: "{colors.muted}"
     typography: "{typography.body-sm}"
     padding: 32px 16px
 ---
@@ -257,16 +256,16 @@ components:
 
 **Creative North Star: "The Live Board"**
 
-where2go reads like a departures board for cafe seats. Every line leads with the number of seats free, set large in Cal Sans with tabular figures, and everything else about the cafe sits beside it in quiet Inter. The canvas is white, ink and actions are near-black, rows are separated by hairlines, and nothing on a working screen is chromatic: how full a cafe is, is said with numbers and words, not colour.
+where2go reads like a departures board for cafe seats. Every line leads with the number of seats free, set large and bold with tabular figures, and everything else about the cafe sits beside it in quiet Inter. The canvas is white, ink and actions are near-black, rows are separated by hairlines, and nothing on a working screen is chromatic: how full a cafe is, is said with numbers and words, not colour.
 
-The system is built for two people in a hurry: someone on the street choosing where to go, and someone behind a counter with seconds to spare. Density is compact on the board (eight rows in a 390px-wide first viewport) and generous on the merchant screen, where the two step buttons are the largest things after the count. Depth is flat. Tone changes, not shadows, separate the column header, the sort switch, the merchant panel, and a row that has just changed. The page always closes on the one dark surface, the footer.
+The system is built for two people in a hurry: someone on the street choosing where to go, and someone behind a counter with seconds to spare. Density is compact on the board (eight rows in a 390px-wide first viewport) and generous on the merchant screen, where the two step buttons are the largest things after the count. Depth is flat. Tone changes, not shadows, separate the column header, the sort switch, the merchant panel, and a row that has just changed. The page closes on a light gray footer under a hairline.
 
 Motion exists to explain a change, never to decorate. When a cafe's count changes, its row slides to its new rank and stays marked with its previous value, so the reader sees what moved and from where.
 
 **Key Characteristics:**
 - The free-seat numeral is the first thing read on every line; the cafe name is second.
-- White canvas, near-black ink and actions, hairline rules, one dark footer.
-- Cal Sans for the wordmark, seat numerals, and page h1 only; Inter everywhere else.
+- White canvas, warm ink, near-black actions, hairline rules, light footer.
+- Inter everywhere; display sizes (wordmark, seat numerals, page h1) use weight 600 with negative tracking.
 - No status colours: occupancy is carried by the numeral, its "/total", and words ("Penuh", "Tutup").
 - Every count shows its age; an open cafe whose tables nobody confirmed in 30 minutes is left off the board.
 - Interface copy is Indonesian, neutral in voice; table and seat counts never change meaning between views.
@@ -275,43 +274,42 @@ Motion exists to explain a change, never to decorate. When a cafe's count change
 
 ## Colors
 
-A monochrome working palette. The only chromatic colour is red, reserved for errors.
+A monochrome working palette with Airbnb's warm neutrals. The only chromatic colour is red, reserved for errors.
 
 ### Primary
-- **Near-Black Ink** (`primary`, `ink`, #111111): Primary buttons, all headings and seat numerals, focus outlines, the text selection fill, and the focused input border. `primary-active` (#242424) is the pressed state of the primary button.
+- **Near-Black Primary** (`primary`, #111111): Primary buttons, taken table tiles. **Ink** (`ink`, #222222, never pure black): all headings and seat numerals, focus outlines, the text selection fill, and the focused input border. `primary-active` (#242424) is the pressed state of the primary button.
 
 ### Secondary
-- **Error Red** (`error`, #ef4444): The border and 1px ring of an invalid input. Error copy uses `error-text` (#b91c1c) for contrast.
-- **Error Text Red** (`error-text`, #b91c1c): Error copy only: field errors, the offline notice, a failed save. It is the darker red because `error` is too light to carry text on white.
+- **Error Red** (`error`, `error-text`, #c13515): The border and 1px ring of an invalid input, and error copy: field errors, the offline notice, a failed save. Dark enough to carry text on white.
 
 ### Neutral
-- **Canvas White** (`canvas`, `on-primary`, `on-dark`, #ffffff): Page floor, row background, input and secondary-button fill, active sort tab, and text on near-black surfaces.
-- **Body Slate** (`body`, #374151): Running text: page sub-lines, notices, empty-state copy, the merchant status line.
-- **Muted Slate** (`muted`, #6b7280): Secondary text: column header labels, distance and age, the "/total" beside a seat numeral, placeholders, inactive sort tab, disabled button labels. A dimmed table numeral (full or closed cafe) also takes this colour.
-- **Hairline** (`hairline`, `primary-disabled`, #e5e7eb): 1px rules between board rows, input and secondary-button borders, the icon-button ring, and the fill of any disabled button.
-- **Soft Surface** (`surface-soft`, #f8f9fa): Column header strip, sort-switch track, pressed state of secondary and icon buttons.
-- **Card Surface** (`surface-card`, #f5f5f5): The merchant seat panel, and the wash on a board row whose count just changed.
-- **Footer Black** (`surface-dark`, #101010) with **Footer Gray** text (`on-dark-soft`, #a1a1aa): The footer, the only dark surface.
+- **Canvas White** (`canvas`, `on-primary`, #ffffff): Page floor, row background, input and secondary-button fill, active sort tab, and text on near-black surfaces.
+- **Body Slate** (`body`, #3f3f3f): Running text: page sub-lines, notices, empty-state copy, the merchant status line.
+- **Muted Slate** (`muted`, #6a6a6a): Secondary text: column header labels, distance and age, the "/total" beside a seat numeral, placeholders, inactive sort tab, disabled button labels. A dimmed table numeral (full or closed cafe) also takes this colour.
+- **Hairline** (`hairline`, #dddddd): 1px rules between board rows, input and secondary-button borders, the icon-button ring, the footer's top rule. Disabled buttons fill with `primary-disabled` (#ebebeb).
+- **Soft Surface** (`surface-soft`, #f7f7f7): Footer, column header strip, sort-switch track, pressed state of secondary and icon buttons.
+- **Card Surface** (`surface-card`, #f2f2f2): The merchant seat panel, and the wash on a board row whose count just changed.
+- **On-Primary Soft** (`on-primary-soft`, #b0b0b0): Secondary text on a near-black fill (the size line on a taken table tile).
 
 ### Named Rules
 **The No-Status-Colour Rule.** Occupancy is never colour-coded. A traffic-light dot was built and removed: it repeated what "5/8" already says, its thresholds flipped on one table, and it contradicted a board sorted by absolute count. Red is for errors only.
 
 **The Words-and-Numbers Rule.** Every state a reader needs is written: the free-table numeral with its total, "Penuh" for a full cafe, "Tutup · buka HH.MM" for a closed one, and the level word ("Lega", "Mulai ramai", "Hampir penuh", "Penuh") on the merchant status line. Muted ink reinforces full and closed; it never carries them alone.
 
-**The One Dark Surface Rule.** The footer is the only near-black surface. Above it, everything is white or a light gray tone. The one exception is a pressed control: the primary button and a taken table tile fill with `primary` ink.
+**The No Dark Surface Rule.** Every surface is white or a light gray tone. The one exception is a pressed control: the primary button and a taken table tile fill with `primary`.
 
 ## Typography
 
-**Display Font:** Cal Sans (variable, weights 400 to 700, SIL Open Font License, self-hosted at `app/fonts/CalSansVF.woff2`; falls back to Inter)
+**Display Font:** Inter (Airbnb's own Cereal is proprietary; Inter is the open substitute the analysis names)
 **Body Font:** Inter (with -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif)
 
-**Character:** Cal Sans gives the numbers and the name of the product a confident, slightly condensed geometric voice; Inter keeps every label, control, and sentence plain and legible at small sizes. The scale is fixed in rem and does not fluidly resize.
+**Character:** One family. Weight and tight tracking give the numbers and the product name their voice; regular Inter keeps every label, control, and sentence plain and legible at small sizes. The scale is fixed in rem and does not fluidly resize.
 
 ### Hierarchy
-- **Display XL** (Cal Sans 600, 4rem, line-height 1.05, -2px, tabular figures): The seat count on the merchant screen.
-- **Display MD** (Cal Sans 600, 2.25rem, line-height 1, -1px, tabular figures): The seat numeral that leads every board row.
-- **Display SM** (Cal Sans 600, 1.75rem, line-height 1.2, -0.5px, balanced wrap): Page h1 on merchant screens (cafe name, "Update your cafe's seats").
-- **Wordmark** (Cal Sans 600, 1.375rem, line-height 1, -0.5px): "where2go" in the top nav and footer.
+- **Display XL** (Inter 600, 4rem, line-height 1.05, -2px, tabular figures): The seat count on the merchant screen.
+- **Display MD** (Inter 600, 2.25rem, line-height 1, -1px, tabular figures): The seat numeral that leads every board row.
+- **Display SM** (Inter 600, 1.75rem, line-height 1.2, -0.5px, balanced wrap): Page h1 on merchant screens (cafe name, "Update your cafe's seats").
+- **Wordmark** (Inter 600, 1.375rem, line-height 1, -0.5px): "where2go" in the top nav and footer.
 - **Title MD** (Inter 600, 1.125rem, line-height 1.4): Empty-state heading.
 - **Title SM** (Inter 600, 1rem, line-height 1.4): Cafe name on a board row; also the size of the two step-button labels.
 - **Body MD** (Inter 400, 1rem, line-height 1.5): Default text and text-input value. Inputs stay at 1rem so phones do not zoom on focus.
@@ -322,9 +320,9 @@ A monochrome working palette. The only chromatic colour is red, reserved for err
 - **Caption** (Inter 500, 0.8125rem, line-height 1.4): Column header and the "/total" beside a numeral. Row meta (distance, age) and the location label use the same size at weight 400.
 
 ### Named Rules
-**The Numeral Rule.** Cal Sans is for the wordmark, seat numerals, and page h1. Nothing else. Seat numerals always use tabular figures so a changing count does not shift the columns.
+**The Numeral Rule.** Display type is for the wordmark, seat numerals, and page h1. Nothing else. Seat numerals always use tabular figures so a changing count does not shift the columns.
 
-**The Weight 600 Rule.** Cal Sans is always weight 600 with negative tracking (-0.5px to -2px, growing with size). Never 700, never untracked.
+**The Weight 600 Rule.** Display type is always weight 600 with negative tracking (-0.5px to -2px, growing with size). Never 700, never untracked.
 
 ## Layout
 
@@ -341,19 +339,19 @@ On the merchant screen the table tiles sit in an auto-fill grid (124px minimum p
 
 ## Elevation & Depth
 
-Flat. Depth is carried by tone: `surface-soft` for the column header and sort track, `surface-card` for the merchant panel and a just-changed row, `surface-dark` for the footer, and 1px hairlines everywhere else.
+Flat. Depth is carried by tone: `surface-soft` for the column header and sort track, `surface-card` for the merchant panel and a just-changed row, `surface-soft` for the footer, and 1px hairlines everywhere else.
 
 ### Shadow Vocabulary
-- **Subtle** (`box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05)`): Under the active sort tab only, to lift the white pill off its gray track.
+- **Subtle** (`box-shadow: rgba(0,0,0,0.02) 0 0 0 1px, rgba(0,0,0,0.04) 0 2px 6px 0, rgba(0,0,0,0.1) 0 4px 8px 0`): Under the active sort tab only, to lift the white pill off its gray track.
 
-Focus is drawn, not lifted: a 2px ink outline offset 2px on every focusable element (white on the footer). Text inputs instead switch their border to ink and add a 1px ink ring; an invalid input does the same in `error` and keeps it while focused.
+Focus is drawn, not lifted: a 2px ink outline offset 2px on every focusable element. Text inputs instead switch their border to ink and add a 1px ink ring; an invalid input does the same in `error` and keeps it while focused.
 
 ### Named Rules
 **The Flat Rule.** One shadow exists in the system and it belongs to the active sort tab. Rows, panels, buttons, and inputs never cast one.
 
 ## Shapes
 
-Soft, small radii in three steps. Buttons and inputs are gently rounded (8px). The merchant seat panel is the one rounded container (12px). Pills (9999px) are used for the sort switch and its tabs, and the directions disc. Board rows and the column header are square-edged and divided by 1px hairlines. Borders are always 1px `hairline`, except the unconfirmed dot's 2px muted ring.
+Soft radii in three steps, from the Airbnb analysis. Buttons and inputs are gently rounded (8px). Containers (merchant seat panel, dialog, callout, placeholder) use 14px. Pills (9999px) are used for the sort switch and its tabs, and the directions disc. Board rows and the column header are square-edged and divided by 1px hairlines. Borders are always 1px `hairline`, except the unconfirmed dot's 2px muted ring.
 
 Icons are inline SVG line drawings in `currentColor` with round caps: a 16px arrow at 1.5px stroke for directions, 18px plus and minus at 2px stroke on the step buttons.
 
@@ -390,15 +388,15 @@ Controls are plain and tactile: solid near-black or hairline-outlined white, fix
 - **Changed (signature):** When a polled count differs from the last one, the row slides to its new rank (450ms, cubic-bezier(0.16, 1, 0.3, 1)), its background washes to `surface-card` (400ms, same curve), and the meta line shrinks to the place and the event in ink at weight 600: "+N meja kosong" or "N meja terisi". The mark clears after 30 seconds. Under `prefers-reduced-motion` the slide and the fade are both off; the wash and the event text still appear.
 
 ### Seat Panel (seat-panel, table-tile, callout)
-- **Container:** `surface-card` fill, 12px radius, 24px padding, no border or shadow.
+- **Container:** `surface-card` fill, 14px radius, 24px padding, no border or shadow.
 - **Count:** Display XL numeral of free tables with "dari N meja kosong" in body colour on its baseline; announced politely when it changes.
 - **Status line:** Level word, the seat estimate ("±N kursi"), and "menyimpan…" or "diperbarui {age}" in Body SM, separated by middle dots. A failed save replaces the line with `error-text` copy and the tiles roll back.
 - **Tile zones:** Tiles are grouped under the zone they are in ("Lantai 1", "Teras"), in the order staff number them. Each group has a Label-type heading with the zone name left and its state right in body colour ("2 kosong · 1 terisi", "3 kosong", "Penuh"), 24px above the previous group and 8px above its tiles.
-- **Table tile:** One toggle button per table, at least 64px tall, 8px radius, 12px padding. Label type for "Meja N" with a 24px-tall table glyph opposite, over a Caption line that leads with the state word at weight 600 ("**Kosong** · 2 kursi", "**Terisi** · 4 kursi"). Free is an empty slot: no fill (the panel shows through), a 1px dashed muted outline, ink name and state word, body-colour size; it is never faded, because free tiles are the ones staff tap most. Taken (`aria-pressed`) fills with `primary` behind a solid outline, text turns `on-primary` and the size `on-dark-soft`. Pressing darkens either state one step. The glyph is a top-down table with one chair mark per seat along its long sides, drawn in `currentColor` at a 1.5px round stroke; it is decorative, the size is always written beside it.
+- **Table tile:** One toggle button per table, at least 64px tall, 8px radius, 12px padding. Label type for "Meja N" with a 24px-tall table glyph opposite, over a Caption line that leads with the state word at weight 600 ("**Kosong** · 2 kursi", "**Terisi** · 4 kursi"). Free is an empty slot: no fill (the panel shows through), a 1px dashed muted outline, ink name and state word, body-colour size; it is never faded, because free tiles are the ones staff tap most. Taken (`aria-pressed`) fills with `primary` behind a solid outline, text turns `on-primary` and the size `on-primary-soft`. Pressing darkens either state one step. The glyph is a top-down table with one chair mark per seat along its long sides, drawn in `currentColor` at a 1.5px round stroke; it is decorative, the size is always written beside it.
 - **Undo:** A tile tap saves at once. For 6 seconds afterwards the status line reads "Meja N ditandai terisi." with a text-link "Urungkan" opposite, then returns to the normal status. A 2px ink line under the row drains from full width to nothing over those 6 seconds (linear, restarted by a new tap) to show how long the link stays; under `prefers-reduced-motion` it stays full and disappears with the link. The status line is always 44px tall, so the tiles never shift when it appears. Only the last tap can be undone.
 - **Quick set:** Two equal 44px secondary buttons, "Tandai penuh" and "Tandai semua kosong", each disabled when already true. They change every table, so they are the one place that asks first, in a confirm dialog.
-- **Confirm dialog:** The only modal in the product, reserved for an action that changes every table at once. A native `dialog`: up to 360px wide with 16px side margins, canvas fill, hairline border, 12px radius, 24px padding, over a `scrim` backdrop. Title MD question naming the count ("Tandai semua 8 meja terisi?"), a Body SM line stating the consequence for customers, then "Batal" (secondary) and the action (primary) as two equal buttons. Escape, the backdrop, and "Batal" all cancel.
-- **Callout:** Sits above the panel when the merchant must know something first: the cafe is hidden from customers (unconfirmed for 30 minutes) or is outside opening hours. Canvas fill, 1px ink border, 12px radius, 16px padding, Body SM text with an ink lead sentence at weight 600. The hidden variant carries a full-width primary button, "Masih benar", that confirms the layout without changing a table.
+- **Confirm dialog:** The only modal in the product, reserved for an action that changes every table at once. A native `dialog`: up to 360px wide with 16px side margins, canvas fill, hairline border, 14px radius, 24px padding, over a `scrim` backdrop. Title MD question naming the count ("Tandai semua 8 meja terisi?"), a Body SM line stating the consequence for customers, then "Batal" (secondary) and the action (primary) as two equal buttons. Escape, the backdrop, and "Batal" all cancel.
+- **Callout:** Sits above the panel when the merchant must know something first: the cafe is hidden from customers (unconfirmed for 30 minutes) or is outside opening hours. Canvas fill, 1px ink border, 14px radius, 16px padding, Body SM text with an ink lead sentence at weight 600. The hidden variant carries a full-width primary button, "Masih benar", that confirms the layout without changing a table.
 
 ### Cafe Detail (detail-section, fact-list, plain-list, placeholder)
 - **Head:** Page h1 in Display SM, a Body MD line of distance or area and open status, then one primary button, "Petunjuk arah".
@@ -407,19 +405,19 @@ Controls are plain and tactile: solid near-black or hairline-outlined white, fix
 - **Fact list:** Label left in Body SM body colour, value right-aligned in Body SM at weight 500, a hairline above every row and below the last. On the detail page one list shows at a time, chosen with the pill switch ("Per ukuran meja", "Per area") 24px above it; size is the default. Each size row leads with the table glyph for that size in a fixed 28px slot and states free and taken side by side ("2 kosong · 1 terisi", "3 kosong", "Penuh"), never "N dari N". "Per area" is an accordion, one hairline-ruled row per zone, all closed at first. Closed, a row is 52px tall with the zone name in Title SM, its free-table total ("4 meja kosong", or a muted "Penuh") right-aligned, and a chevron. Open, the total hides, the chevron turns over (200ms), and the body shows that zone's floor plan above its size list. A "Penuh" value drops to muted.
 - **Plain list:** Unmarked Body MD items, 8px apart, one column on a phone and two from 768px. No bullets, icons, or chips.
 - **Demo note:** A Body SM sentence in ink inside a 1px ink outline, 8px radius, 12px by 16px padding, between the head and the first section of a cafe page. It states what on the page is simulated or example data. Not dismissible.
-- **Placeholder:** Reserved space for content that does not exist yet (a floor plan inside each open zone, photos). `surface-soft` fill, 1px dashed muted border, 12px radius, centred Body SM sentence that says what is missing. A free table tile also uses a dashed outline, in the same sense of "nothing here"; the two differ by fill (placeholder soft, tile none) and content (a sentence versus a full tile). Photos reserve 16:9 for the storefront and 4:3 per zone. Never filled with stock imagery.
+- **Placeholder:** Reserved space for content that does not exist yet (a floor plan inside each open zone, photos). `surface-soft` fill, 1px dashed muted border, 14px radius, centred Body SM sentence that says what is missing. A free table tile also uses a dashed outline, in the same sense of "nothing here"; the two differ by fill (placeholder soft, tile none) and content (a sentence versus a full tile). Photos reserve 16:9 for the storefront and 4:3 per zone. Never filled with stock imagery.
 
 ### Empty State and Notices
 - **Empty state:** 48px block padding under a hairline, left-aligned. Title MD heading in ink, Body MD sentence in body colour, and when there is a way out, a secondary button 16px below. No illustration or icon.
 - **Notice:** Body SM text in body colour, 12px below the controls, in a polite live region. The error variant (offline, failed save) uses `error-text`. No box, border, or icon.
 
 ### Footer
-- **Style:** `surface-dark` band, 48px below content, with 32px by 16px inner padding at the page column's width. White wordmark and a Body SM line in `on-dark-soft`, wrapping to stack on narrow screens. Focus outlines here are white.
+- **Style:** `surface-soft` band with a 1px `hairline` top rule, 48px below content, with 32px by 16px inner padding at the page column's width. Ink wordmark and a Body SM line in `muted`, wrapping to stack on narrow screens.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** lead every list line with the free-seat numeral in Cal Sans 600, 2.25rem, tabular figures.
+- **Do** lead every list line with the free-seat numeral in Inter 600, 2.25rem, tabular figures.
 - **Do** show the age of every count next to it, and leave an open cafe off the board once its tables have gone 30 minutes unconfirmed.
 - **Do** tell the merchant, above everything else on their screen, when their cafe is hidden or closed.
 - **Do** state occupancy in numbers and words; reach for muted ink, not a hue, to set full and closed cafes back.
@@ -429,15 +427,15 @@ Controls are plain and tactile: solid near-black or hairline-outlined white, fix
 - **Do** write error copy in `error-text` and keep `error` for the invalid-input border.
 - **Do** keep text inputs at 1rem and buttons at 44px tall on every screen.
 - **Do** honour `prefers-reduced-motion` by removing the rank slide and the background fade while keeping the changed mark.
-- **Do** end every page with the dark footer.
+- **Do** end every page with the light footer.
 
 ### Don't:
-- **Don't** use Cal Sans for body copy, labels, buttons, cafe names, or empty-state headings; it is for the wordmark, seat numerals, and page h1.
-- **Don't** set Cal Sans at any weight other than 600 or without negative tracking.
+- **Don't** use display type for body copy, labels, buttons, cafe names, or empty-state headings; it is for the wordmark, seat numerals, and page h1.
+- **Don't** set display type at any weight other than 600 or without negative tracking.
 - **Don't** colour-code occupancy with green, amber, or red dots, fills, badges, or text; red is for errors, and error copy uses `error-text`.
 - **Don't** add hover styling; controls change on press, focus, and disabled only.
 - **Don't** add shadows to rows, panels, buttons, or inputs; the active sort tab owns the only one.
-- **Don't** put a dark surface anywhere but the footer; a taken table tile and the primary button are pressed controls, not surfaces.
+- **Don't** put a dark surface anywhere; a taken table tile and the primary button are pressed controls, not surfaces.
 - **Don't** let the seat numeral change meaning when a filter is on; filters change which cafes show and what the meta line says.
 - **Don't** turn board rows into bordered or rounded cards; the board is hairline-ruled lines.
 - **Don't** animate anything that is not explaining a data change.
